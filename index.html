@@ -1,0 +1,979 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Something For You ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --ink: #44364f;
+    --muted: #897b91;
+    --accent: #a77ac5;
+    --accent-dark: #80549f;
+    --paper: #fffdfb;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    background: linear-gradient(135deg, #f8eff9, #fdf0f1, #f4efff);
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+
+.ambient {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: .4;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.ambient.one {
+    background: #e5c9f0;
+    top: -100px;
+    left: -100px;
+}
+
+.ambient.two {
+    background: #f5cfdd;
+    bottom: -100px;
+    right: -100px;
+}
+
+/* ENVELOPE INTRO */
+
+.intro-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    transition: opacity .7s, transform .7s;
+}
+
+.intro-screen.hide {
+    opacity: 0;
+    transform: scale(1.08);
+    pointer-events: none;
+}
+
+.eyebrow {
+    color: var(--accent-dark);
+    font-size: 5px;
+    letter-spacing: 3px;
+    font-weight: 300;
+}
+
+.intro-screen h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 8vw, 65px);
+    margin: 20px 0 12px;
+}
+
+.intro-screen h1 em {
+    color: var(--accent);
+}
+
+.intro-screen p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.envelope-button {
+    position: relative;
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin: 60px 0 25px;
+    padding: 20px;
+}
+
+.envelope-hint {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent-dark);
+    white-space: nowrap;
+    animation: hint 1.5s infinite;
+}
+
+.envelope {
+    position: relative;
+    display: block;
+    width: 280px;
+    height: 180px;
+    filter: drop-shadow(0 20px 20px #72527c30);
+    transition: transform .3s;
+}
+
+.envelope-button:hover .envelope {
+    transform: translateY(-7px);
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #d9b9df;
+    border-radius: 8px;
+}
+
+.letter-peek {
+    position: absolute;
+    top: 8%;
+    left: 10%;
+    width: 80%;
+    height: 85%;
+    background: white;
+    color: #d99ab5;
+    font-size: 40px;
+    padding-top: 25px;
+    border-radius: 5px;
+    transition: transform .8s .2s;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #e9c9df;
+    clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+    border-radius: 8px;
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #f1d8e9;
+    clip-path: polygon(0 0, 100% 0, 50% 62%);
+    transform-origin: top;
+    transition: transform .7s;
+}
+
+.envelope-seal {
+    position: absolute;
+    z-index: 5;
+    top: 52%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    background: #b982b8;
+    color: white;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    transition: opacity .3s;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.open .letter-peek {
+    transform: translateY(-90px);
+}
+
+.envelope.open .envelope-seal {
+    opacity: 0;
+}
+
+.intro-footnote {
+    font-size: 11px !important;
+    color: #b19fb6 !important;
+}
+
+@keyframes hint {
+    50% {
+        opacity: .4;
+        transform: translate(-50%, -5px);
+    }
+}
+
+/* FLOWER EXPLOSION */
+
+.flower-burst {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    display: none;
+    overflow: hidden;
+}
+
+.flower-burst.active {
+    display: block;
+}
+
+.flower {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    font-size: 40px;
+    animation: flowerBlast 1.5s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes flowerBlast {
+    0% {
+        transform: translate(-50%, -50%) scale(.2);
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    100% {
+        transform:
+            translate(
+                calc(-50% + var(--x)),
+                calc(-50% + var(--y))
+            )
+            rotate(var(--r))
+            scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* MAIN PAGE */
+
+.page {
+    width: min(100% - 36px, 760px);
+    margin: auto;
+    padding: 35px 0 50px;
+    display: none;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.page.revealed {
+    display: block;
+    animation: showPage .9s forwards;
+}
+
+@keyframes showPage {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.top-note {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+.hero {
+    text-align: center;
+    position: relative;
+    padding: 65px 10px 40px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(55px, 10vw, 80px);
+    margin: 15px 0;
+}
+
+.hero h1 span {
+    color: var(--accent);
+    font-style: italic;
+}
+
+.hero p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* LETTER CARD */
+
+.letter-area {
+    position: relative;
+    width: min(100%, 610px);
+    margin: auto;
+}
+
+.letter-shadow {
+    position: absolute;
+    inset: 12px -9px -10px 9px;
+    background: #e6cde0;
+    border-radius: 8px;
+    transform: rotate(1deg);
+}
+
+.letter-card {
+    position: relative;
+    background: var(--paper);
+    padding: clamp(25px, 6vw, 50px);
+    border: 1px solid #f0e6ed;
+    border-radius: 7px;
+    box-shadow: 0 18px 55px #5b41691f;
+}
+
+.card-topline,
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    color: #b3a3b5;
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.card-decoration {
+    text-align: center;
+    color: #d6b3d9;
+    font-size: 30px;
+    margin: 25px 0 10px;
+}
+
+.card-kicker {
+    text-align: center;
+    font-size: 10px;
+    color: #ae91b6;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.letter-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    text-align: center;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 90px;
+    margin: 20px auto 30px;
+    color: #d99ab5;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    height: 1px;
+    background: #ead8e7;
+    flex: 1;
+}
+
+.message {
+    font-size: 14px;
+    line-height: 2;
+    color: #685b6e;
+}
+
+.message p {
+    margin-bottom: 17px;
+}
+
+.signature {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 30px;
+    color: #9a899d;
+    font-size: 12px;
+    font-style: italic;
+}
+
+.signature strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--accent-dark);
+}
+
+.card-footer {
+    border-top: 1px solid #f0e8ef;
+    padding-top: 15px;
+    margin-top: 30px;
+}
+
+/* FLOATING STICKERS */
+
+.sticker {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 38px;
+    animation: bob 3s ease-in-out infinite;
+    z-index: 2;
+}
+
+.sticker span {
+    background: white;
+    border: 1px solid #f0e2ef;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 9px;
+    color: #967b9d;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.sticker-left {
+    left: 2%;
+    top: 35px;
+}
+
+.sticker-right {
+    right: 2%;
+    top: 60px;
+    animation-delay: -.8s;
+}
+
+.sticker-bottom-left {
+    left: -45px;
+    bottom: 10px;
+    animation-delay: -1s;
+}
+
+.sticker-bottom-right {
+    right: -45px;
+    bottom: 0;
+    animation-delay: -.5s;
+}
+
+@keyframes bob {
+    50% {
+        translate: 0 -8px;
+    }
+}
+
+/* GIF SECTION */
+
+.meme-break {
+    width: min(100%, 610px);
+    margin: 65px auto 0;
+    text-align: center;
+}
+
+.meme-caption {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: #8d7596;
+}
+
+.gif-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.gif-card {
+    background: white;
+    padding: 9px;
+    border: 1px solid #f0e2ef;
+    border-radius: 13px;
+    box-shadow: 0 8px 20px #72527c12;
+    transform: rotate(-1deg);
+}
+
+.gif-card:nth-child(2) {
+    transform: rotate(1.5deg);
+}
+
+.gif-card:nth-child(3) {
+    transform: rotate(-.5deg);
+}
+
+.gif-card img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #f3e9f3;
+}
+
+.gif-card span {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    color: #907d98;
+    padding: 9px 2px 3px;
+}
+
+.gif-note {
+    font-size: 10px;
+    color: #b09fb4;
+    margin-top: 12px;
+}
+
+/* ENDING */
+
+.bottom {
+    text-align: center;
+    padding: 45px 10px 0;
+}
+
+.bottom-line {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.reply-button {
+    border: none;
+    border-radius: 50px;
+    background: var(--accent);
+    color: white;
+    padding: 14px 28px;
+    margin-top: 15px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 7px 18px #80549f33;
+    transition: .2s;
+}
+
+.reply-button:hover {
+    background: var(--accent-dark);
+    transform: translateY(-3px);
+}
+
+.tiny-footer {
+    color: #b0a2b4;
+    font-size: 10px;
+    margin-top: 20px;
+}
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translate(-50%, 20px);
+    opacity: 0;
+    pointer-events: none;
+    background: #493c51;
+    color: white;
+    padding: 13px 22px;
+    border-radius: 30px;
+    font-size: 13px;
+    transition: .3s;
+    z-index: 30;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media(max-width: 620px) {
+    .envelope {
+        width: 250px;
+        height: 160px;
+    }
+
+    .page {
+        width: calc(100% - 28px);
+    }
+
+    .hero {
+        padding-top: 55px;
+    }
+
+    .sticker-left {
+        left: 0;
+        top: 5px;
+        font-size: 29px;
+    }
+
+    .sticker-right {
+        right: 0;
+        top: 10px;
+        font-size: 29px;
+    }
+
+    .sticker-bottom-left {
+        left: -5px;
+        bottom: -30px;
+        font-size: 28px;
+    }
+
+    .sticker-bottom-right {
+        right: -5px;
+        bottom: -30px;
+        font-size: 28px;
+    }
+
+    .letter-card {
+        padding: 25px 22px;
+    }
+
+    .message {
+        font-size: 13px;
+    }
+
+    .gif-row {
+        gap: 7px;
+    }
+
+    .gif-card {
+        padding: 6px;
+    }
+
+    .gif-card img {
+        height: 90px;
+    }
+
+    .gif-card span {
+        font-size: 9px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="ambient one"></div>
+<div class="ambient two"></div>
+
+<!-- OPENING SCREEN -->
+
+<section class="intro-screen" id="introScreen">
+
+    <div class="eyebrow"></div>
+
+    <h1>I've been wanting to say this for a while now <em>so why not make it a little more special right???</em></h1>
+
+    <button class="envelope-button" id="openEnvelope">
+
+        <span class="envelope-hint">TAP TO OPEN</span>
+
+        <span class="envelope" id="envelope">
+
+            <span class="letter-peek">♡</span>
+
+            <span class="envelope-back"></span>
+
+            <span class="envelope-flap"></span>
+
+            <span class="envelope-front"></span>
+
+            <span class="envelope-seal">♥</span>
+
+        </span>
+
+    </button>
+
+    <p class="intro-footnote"></p>
+
+</section>
+
+<!-- FLOWER TRANSITION -->
+
+<div class="flower-burst" id="flowerBurst"></div>
+
+<!-- MAIN CONFESSION PAGE -->
+
+<main class="page" id="mainPage">
+
+    <div class="top-note">
+        ♥ &nbsp;
+    </div>
+
+    <section class="hero">
+
+        <div class="sticker sticker-left">
+            🐻‍❄️
+            <span>wkwkwkwwkwkwk</span>
+        </div>
+
+        <div class="eyebrow">✿ &nbsp;.....✿</div>
+
+        <h1>Hi, <span>Sis..</span></h1>
+
+        <p>
+            Well... since you've opened it, might as well read it.<br>
+            You've made it this far. 😭
+        </p>
+
+        <div class="sticker sticker-right">
+            🫣
+            <span>oh this is awkward</span>
+        </div>
+
+    </section>
+
+    <!-- LETTER -->
+
+    <section class="letter-area">
+
+        <div class="letter-shadow"></div>
+
+        <article class="letter-card">
+
+            <div class="card-topline">
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="card-decoration">✿</div>
+
+            <p class="card-kicker">
+   
+            </p>
+
+            <h2></h2>
+
+            <div class="divider">♥</div>
+
+            
+
+            <div class="message">
+
+                <p>
+                    Hi sis! I've been thinking about this for a while now, and I think it's finally time to let it out because I've been keeping it to myself for quite some time.
+                </p>
+                <p>
+                    I've been admiring you ever since we met. There's just something about how lovely and joyful you are that makes you stand out to me. I've found myself admiring you from afar, and since the year is coming to an end, I thought I'd take this chance to finally shoot my shot and let you know how I feel.
+                </p>
+                <p>
+                    I'm not expecting anything from you, and I don't want you to feel pressured to feel the same way. I just wanted to be honest about my feelings rather than keep them to myself. But if you're open to it, I'd genuinely love for us to give ourselves a chance to get to know each other better.
+                </p>
+
+            </div>
+
+            <div class="signature">
+
+                <span>brbrbwkekekek,</span>
+
+                <strong>Selwyn</strong>
+
+            </div>
+
+            <div class="card-footer">
+                <span></span>
+                <span></span>
+            </div>
+
+        </article>
+
+       <!--  <div class="sticker sticker-bottom-left">
+            🐸
+            <span></span>
+        </div> -->
+
+       <!--  <div class="sticker sticker-bottom-right">
+            💌
+            <span></span>
+        </div> -->
+
+    </section>
+
+    <!-- MEME CORNER -->
+
+    <section class="meme-break">
+
+        <p class="meme-caption">
+            me pretending i was totally calm while making this
+        </p>
+
+        <div class="gif-row">
+
+            <div class="gif-card">
+                <img
+                    src="C:\Users\selwy\Downloads\Perro.jpg"
+                    alt="Shy cat reaction"
+                    loading="lazy"
+                >
+                <span>me rn</span>
+            </div>
+
+            <div class="gif-card">
+                <img
+                    src="https://media.tenor.com/2roX3uxz_68AAAAC/cat-typing.gif"
+                    alt="Cat typing reaction"
+                    loading="lazy"
+                >
+                <span>me while typing this</span>
+            </div>
+
+            <div class="gif-card">
+                <img
+                    src="C:\Users\selwy\Downloads\Nervous Sweating Sweating Bullets GIF - Nervous Sweating Sweating Bullets Sweating - Discover & Share GIFs.gif"
+                    alt="Nervous penguin reaction"
+                    loading="lazy"
+                >
+                <span>me waiting for your review</span>
+            </div>
+
+        </div>
+
+        <!-- <p class="gif-note">
+            GIFs require an internet connection. ♡
+        </p>
+ -->
+    </section>
+
+    <!-- ENDING -->
+
+    <section class="bottom">
+
+        <!-- <p class="bottom-line">
+            Whatever happens, thanks for taking a moment to read this.
+        </p> -->
+
+        <!-- <button class="reply-button" id="replyButton">
+            I read it ♡
+        </button>
+
+        <p class="tiny-footer">
+            that's all. no pressure. just honesty. ☁
+        </p> -->
+
+    </section>
+
+</main>
+
+<div class="toast" id="toast">
+    Thank you for reading. ♡
+</div>
+
+<script>
+
+// ENVELOPE INTERACTION
+
+const openButton = document.getElementById("openEnvelope");
+const envelope = document.getElementById("envelope");
+const introScreen = document.getElementById("introScreen");
+const flowerBurst = document.getElementById("flowerBurst");
+const mainPage = document.getElementById("mainPage");
+
+let hasOpened = false;
+
+openButton.addEventListener("click", function() {
+
+    if (hasOpened) return;
+
+    hasOpened = true;
+
+    openButton.disabled = true;
+
+    // Open envelope
+    envelope.classList.add("open");
+
+    // Start transition
+    setTimeout(function() {
+
+        introScreen.classList.add("hide");
+
+        flowerBurst.classList.add("active");
+
+        // Flower explosion
+        const flowers = [
+            "🌸", "🌷", "🌼", "💐",
+            "🌺", "🌻", "✿", "❀",
+            "💕", "🌸", "🌷", "🌼",
+            "💗", "✿", "🌺", "🌻",
+            "💮", "🌸", "💐", "🌷",
+            "🌼", "🌺", "💗", "🌸"
+        ];
+
+        flowers.forEach(function(symbol, index) {
+
+            const flower = document.createElement("span");
+
+            flower.className = "flower";
+
+            flower.textContent = symbol;
+
+            const angle = (Math.PI * 2 * index) / flowers.length;
+
+            const distance = 180 + Math.random() * 250;
+
+            const x = Math.cos(angle) * distance;
+            const y = Math.sin(angle) * distance;
+
+            flower.style.setProperty("--x", x + "px");
+            flower.style.setProperty("--y", y + "px");
+
+            flower.style.setProperty(
+                "--r",
+                (Math.random() * 540 - 270) + "deg"
+            );
+
+            flower.style.animationDelay =
+                Math.random() * 150 + "ms";
+
+            flowerBurst.appendChild(flower);
+
+        });
+
+        // Reveal letter
+        setTimeout(function() {
+
+            introScreen.style.display = "none";
+
+            flowerBurst.classList.remove("active");
+
+            flowerBurst.replaceChildren();
+
+            mainPage.classList.add("revealed");
+
+        }, 1550);
+
+    }, 550);
+
+});
+
+
+// ENDING BUTTON
+
+const replyButton = document.getElementById("replyButton");
+const toast = document.getElementById("toast");
+
+replyButton.addEventListener("click", function() {
+
+    toast.classList.add("show");
+
+    replyButton.textContent = "You made it to the end ♡";
+
+    setTimeout(function() {
+        toast.classList.remove("show");
+    }, 2800);
+
+});
+
+</script>
+
+</body>
+</html>
